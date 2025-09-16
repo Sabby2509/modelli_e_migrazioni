@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class MovieController extends Controller
+{
+    // public $movies =[
+    //     ['id'=>'1', 'title'=>'Incontri ravvicinati del terzo tipo', 'director'=> 'S. Spielberg', 'img'=>'/media/poster/spielberg.jpeg', 'genres'=>'Sci-fi'],
+    //     ['id'=>'2', 'title'=>'1917', 'director'=>'S. Mendes', 'img'=>'/media/poster/1917.jpeg', 'genres'=>'Guerra'],
+    //     ['id'=>'3', 'title'=>'Quei bravi ragazzi', 'director'=>'M. Scorsese', 'img'=>'/media/poster/scorsese.jpeg', 'genres'=>'Noir'],
+    //     ['id'=>'4', 'title'=>'Barbie', 'director'=>'G. Gerwig', 'img'=>'/media/poster/barbie.jpeg', 'genres'=>'Avventura'],
+    //     ['id'=>'5', 'title'=>'Lost in translation', 'director'=>'S. Coppola', 'img'=>'/media/poster/coppola.jpeg', 'genres'=>'Drammatico'],
+    // ];
+    public function movieList(){
+    $movies = Movie::all();    
+    return view('movie.movies', ['movies'=>$movies]);
+}
+
+// public function movieDetail($id){
+//     foreach ($this->movies as $movie) {
+//         if($id == $movie['id']){
+//             return view('movie.movie-detail', ['movie'=>$movie]);
+//         }
+            
+//     }
+// }
+
+public function create(){
+    return view('movie.create'); 
+}
+
+public function store(Request $request){
+    $movie = Movie::create([
+        'title'=>$request->title,
+        'director'=>$request->director,
+        'year'=>$request->year,
+        'plot'=>$request->plot
+    ]);
+
+    return redirect()->route('homepage')->with('successMessage', 'Hai inserito correttamente il tuo film!');
+
+}
+
+}
